@@ -1285,7 +1285,23 @@ body.acc-open{overflow:hidden}
 
   /* ---------- 主分栏：画布在上（44dvh）、面板在下、时间轴贴底 ---------- */
   .upper{flex-direction:column;flex:1;min-height:0}
-  .leftPane{flex:0 0 45vh!important;flex:0 0 45dvh!important;height:45vh!important;height:45dvh!important;min-height:300px;max-height:48vh;max-height:48dvh;width:100%}
+  .leftPane{flex:0 0 45vh!important;flex:0 0 45dvh!important;height:45vh!important;height:45dvh!important;min-height:0!important;max-height:none!important;width:100%}
+
+  /* ---------- 上下框轴（可拖动分隔手柄）：图谱与辅助面板之间 28px，随时分配空间 ---------- */
+  .mSplit{position:relative;flex:0 0 28px;height:28px;display:flex;align-items:center;justify-content:space-between;gap:6px;
+    padding:0 8px;background:#eef2f6;border-top:1px solid #d8e1ea;border-bottom:1px solid #d8e1ea;z-index:29;
+    touch-action:none;user-select:none;-webkit-user-select:none;cursor:ns-resize}
+  .mSplit::before{content:'';position:absolute;left:50%;top:50%;width:44px;height:4px;border-radius:999px;background:#94a3b8;transform:translate(-50%,-50%);pointer-events:none;transition:width .15s,background .15s}
+  .mSplit.dragging::before{width:66px;background:#0e7490}
+  .msp-btn{position:relative;z-index:2;display:inline-flex;align-items:center;gap:2px;height:24px;padding:0 9px;border-radius:999px;border:1px solid #d3dde8;background:#fff;color:#476079;font-size:10.5px;font-weight:800;font-family:inherit;cursor:pointer;white-space:nowrap;line-height:1;touch-action:manipulation;transition:background .12s,color .12s,border-color .12s}
+  .msp-btn:active{background:#e6eef8}
+  .msp-btn.restore{background:#0e7490!important;border-color:#0e7490!important;color:#fff!important;box-shadow:0 0 0 3px rgba(14,116,144,.18)}
+  .msp-toast{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;padding:0 12px;
+    background:#141c2b;color:#fff;font-size:11px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    opacity:0;pointer-events:none;transition:opacity .16s}
+  .mSplit.toasting .msp-toast{opacity:1}
+  .mSplit.toasting .msp-btn,.mSplit.toasting::before{opacity:0}
+  .mSplit.toasting .msp-btn{pointer-events:none}
   .rightPane{flex:1 1 auto;min-height:0;width:100%;max-width:none;min-width:0;border-left:none;border-top:1px solid #d5dde6;box-shadow:none!important}
   .rightPane .rp-tabs{position:sticky;top:0;z-index:8;height:46px;padding:5px 8px;gap:6px}
   .rightPane .rp-tab{flex:1;justify-content:center;text-align:center;font-size:12.5px;padding:6px 8px;min-height:36px;display:flex;align-items:center;gap:4px}
@@ -1356,12 +1372,7 @@ body.acc-open{overflow:hidden}
   .tools #zoomIn,.tools #zoomOut{flex:0 0 40px;font-size:17px;padding:0}
   .tools #fit{flex:0 0 50px}
 
-  /* 操作反馈 Toast（替代被隐藏的 flowhint2） */
-  .mob-toast{position:absolute;left:50%;bottom:60px;transform:translateX(-50%) translateY(4px);max-width:calc(100% - 28px);
-    padding:6px 12px;border-radius:999px;background:rgba(20,28,43,.87);color:#fff;font-size:11.5px;line-height:1.45;
-    text-align:center;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:27;
-    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .mob-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  /* 操作反馈已内联到框轴条（#mobToast.msp-toast）：不再悬浮遮挡画布 */
 
   /* 画布浮标可点、PDCA 角标保持四分之一 */
   .abn{font-size:11px;padding:3px 8px 3px 4px}
@@ -1430,7 +1441,7 @@ body.acc-open{overflow:hidden}
 
   /* 工具卡集合包：手机底部弹层 + 遮罩 + 上滑动画 */
   .tfolder{position:fixed!important;left:8px!important;right:8px!important;top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;
-    width:auto!important;max-height:70vh;max-height:70dvh;height:auto;min-height:0;z-index:88!important;border-radius:14px!important;
+    width:auto!important;max-height:66vh;max-height:66dvh;height:auto;min-height:0;z-index:88!important;border-radius:14px!important;
     box-shadow:0 -10px 40px rgba(10,25,45,.35)!important}
   .tfolder.on{display:flex;animation:mobSheetUp .22s cubic-bezier(.22,1,.36,1)}
   .tf-tab{padding:9px 12px;gap:6px}
@@ -1475,19 +1486,23 @@ body.acc-open{overflow:hidden}
   .mp-legend{gap:5px 10px;font-size:10px;margin:6px 0 10px}
 
   /* 小浮窗 / B 详情框 / 卷轴 */
-  .miniflow{position:fixed!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%);max-width:calc(100vw - 12px);max-height:80dvh;overflow:auto;-webkit-overflow-scrolling:touch;z-index:96!important}
-  .miniflow .msvg{max-width:100%;height:auto}
-  .miniflow .mh .mx{width:38px;height:38px;min-width:38px;font-size:23px;display:inline-flex;align-items:center;justify-content:center;line-height:1}
-  .b-card{width:min(336px,calc(100vw - 14px));max-width:calc(100vw - 14px);max-height:62dvh;overflow:auto;-webkit-overflow-scrolling:touch}
-  .b-card .bc-x{width:36px;height:36px;min-width:36px;top:2px;right:2px;font-size:21px;display:inline-flex;align-items:center;justify-content:center;line-height:1}
-  .b-card .bc-flip{top:2px;right:40px;height:36px;font-size:10.5px;padding:0 8px}
-  .b-card h5{padding-right:108px}
+  .miniflow{position:fixed!important;left:8px!important;right:8px!important;top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;
+    width:auto!important;max-width:none!important;max-height:66vh;max-height:66dvh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+    transform:none!important;border-radius:14px!important;z-index:96!important;box-shadow:0 -8px 34px rgba(10,25,45,.32)!important}
+  .miniflow.on{animation:mobSheetUp .22s cubic-bezier(.22,1,.36,1)}
+  .miniflow .mh{position:sticky;top:0;z-index:4}
+  .miniflow .msvg{max-width:100%;height:auto;display:block}
+  .miniflow .mh .mx{width:38px;height:38px;min-width:38px;font-size:23px;display:inline-flex;align-items:center;justify-content:center;line-height:1;flex:none}
+  /* B 详情卡停靠在辅助面板区（与画布零重叠）：顶部/高度跟随面板区实时变量 --rpTop/--rpH */
+  .b-card{position:fixed!important;left:8px!important;right:8px!important;top:var(--rpTop,460px)!important;bottom:auto!important;
+    width:auto!important;max-width:none!important;max-height:var(--rpH,270px)!important;overflow:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+    border-radius:14px!important;z-index:60!important;cursor:default!important;box-shadow:0 10px 30px rgba(10,25,45,.26)!important}
+  .b-card .bc-x{position:sticky!important;top:0!important;right:auto!important;float:right;margin:-8px -8px 0 6px;
+    width:36px;height:36px;min-width:36px;font-size:21px;display:inline-flex;align-items:center;justify-content:center;line-height:1;z-index:5;box-shadow:0 2px 6px rgba(10,25,45,.12)}
+  .b-card .bc-flip{position:sticky!important;top:0!important;right:auto!important;float:right;margin:-8px 4px 0 0;
+    height:34px;font-size:10.5px;padding:0 9px;z-index:5;box-shadow:0 2px 6px rgba(10,25,45,.10)}
+  .b-card h5{padding-right:0;clear:none}
   .scrollbox .sh .sx{width:38px;height:38px;min-width:38px;font-size:22px;display:inline-flex;align-items:center;justify-content:center;line-height:1}
-}
-
-/* 矮屏手机（≤700px 高）：画布占比略增，保证画布可视高度 ≥210px 而面板仍可滚动 */
-@media (max-width: 860px) and (max-height: 700px){
-  .leftPane{flex:0 0 48vh!important;flex:0 0 48dvh!important;height:48vh!important;height:48dvh!important;max-height:50vh;max-height:50dvh}
 }
 
 /* 超窄手机（≤400px）：压缩头部但保留「手机版」标识与全部按钮，避免裁切 */
@@ -7310,7 +7325,7 @@ window.addEventListener('resize',()=>{if(state.view==='canvas')fitCore();});
 
 </script>
 <script id="mobileJs">
-/* 手机版 v2.1（UX 优化）：触摸手势 + 画布上方工序条 + 操作 Toast + 竹签琴键横向滑动/自动居中 + 工具包遮罩 */
+/* 手机版 v2.2：上下框轴可拖动分配图谱/面板 + 弹层停靠不遮图谱 + 竹签琴键横向滑动/自动居中 + 框轴内联反馈 */
 (function(){
   const fw=document.querySelector('.flowwrap');if(!fw)return;
   const $=id=>document.getElementById(id);
@@ -7380,9 +7395,147 @@ window.addEventListener('resize',()=>{if(state.view==='canvas')fitCore();});
     try{focusHome(false)}catch(_){}
   })();
 
-  /* ================= 1) 操作反馈 Toast（替代手机上被隐藏的长提示条） ================= */
+  /* ================= 0d) 上下框轴：图谱 ↔ 辅助面板可拖动分配空间（28px，吸附档位 + 压缩侧还原按钮） ================= */
+  (function splitAxis(){
+    const upper=document.querySelector('.upper'),lp=$('leftPane'),rp=$('rightPane');
+    if(!upper||!lp||!rp||rp.parentElement!==upper)return;
+    const sp=document.createElement('div');sp.className='mSplit';sp.id='mSplit';
+    sp.setAttribute('role','separator');sp.setAttribute('aria-orientation','horizontal');sp.setAttribute('aria-label','拖动调整队长图谱与辅助面板高度');sp.setAttribute('tabindex','0');
+    sp.innerHTML='<button type="button" class="msp-btn msp-map" id="mspMap" tabindex="-1" title="给队长图谱更多空间（点按切换 / 再次点按回默认）">▴ 图谱</button><button type="button" class="msp-btn msp-panel" id="mspPanel" tabindex="-1" title="给辅助面板更多空间（点按切换 / 再次点按回默认）">面板 ▾</button>';
+    upper.insertBefore(sp,rp);
+    const btnMap=sp.querySelector('.msp-map'),btnPanel=sp.querySelector('.msp-panel');
+    const KEY='yxzg_v2_mob_split';
+    const axis=()=>Math.max(1,upper.clientHeight);
+    const defRatio=()=>axis()<600?0.62:0.56;          /* 矮屏默认偏图谱，保证画布可视高度 */
+    const minH=()=>152;                                /* 图谱压缩极限：工序条 44 + 画布约 58 + 工具条 50 */
+    const maxH=()=>Math.max(190,axis()-28-124);        /* 面板压缩极限：保留页签 46 + 约 78 + 手柄 28 */
+    const clampH=h=>Math.max(minH(),Math.min(maxH(),Math.round(h)));
+    let ratio=defRatio(),custom=false;      /* custom=false 时随屏高自动采用默认比例（矮屏偏图谱），用户拖动/点按后才固定并持久化 */
+    try{const v=parseFloat(localStorage.getItem(KEY));if(Number.isFinite(v)&&v>0.12&&v<0.92){ratio=v;custom=true}}catch(_){}
+    let lastHome=null;
+    try{lastHome=homeView()}catch(_){}
+    const curH=()=>Math.round(lp.getBoundingClientRect().height||axis()*ratio);
+    function syncCard(){
+      const r=rp.getBoundingClientRect();
+      document.documentElement.style.setProperty('--rpTop',Math.round(r.top)+'px');
+      document.documentElement.style.setProperty('--rpH',Math.round(r.height)+'px');
+    }
+    function modeOf(){
+      const h=curH(),u=axis(),tol=Math.max(9,u*0.028);
+      if(h<=minH()+tol)return 'min';
+      if(h>=maxH()-tol)return 'max';
+      if(h<=u*0.38+tol)return 'panel';
+      if(h>=u*0.66-tol)return 'map';
+      return 'split';
+    }
+    function modeH(m){
+      const u=axis();
+      if(m==='min')return minH();
+      if(m==='max')return maxH();
+      if(m==='panel')return clampH(u*0.38);
+      if(m==='map')return clampH(u*0.66);
+      return clampH(u*defRatio());
+    }
+    function updateUi(){
+      const h=curH(),rpH=rp.getBoundingClientRect().height;
+      const mapSqueezed=h<=minH()+Math.max(10,axis()*0.03);
+      const panelSqueezed=rpH<=186;
+      btnMap.classList.toggle('restore',mapSqueezed);
+      btnPanel.classList.toggle('restore',panelSqueezed);
+      btnMap.textContent=mapSqueezed?'▴ 展开图谱':'▴ 图谱';
+      btnPanel.textContent=panelSqueezed?'展开面板 ▾':'面板 ▾';
+      sp.dataset.mode=modeOf();
+      sp.setAttribute('aria-valuenow',String(Math.round(h/Math.max(1,axis())*100)));
+      sp.setAttribute('aria-valuemin','0');sp.setAttribute('aria-valuemax','100');
+    }
+    function apply(h,save){
+      h=clampH(h);
+      let wasHome=true;
+      try{wasHome=nearHome(lastHome||homeView())||nearHome(homeView())}catch(_){}
+      lp.style.setProperty('height',h+'px','important');
+      lp.style.setProperty('flex','0 0 '+h+'px','important');
+      lp.style.setProperty('max-height','none','important');
+      ratio=h/axis();
+      if(save){custom=true;try{localStorage.setItem(KEY,ratio.toFixed(4))}catch(_){}}
+      updateUi();syncCard();
+      try{if(wasHome)focusHome(false);else applyView()}catch(_){}
+      try{lastHome=homeView()}catch(_){}
+      try{if(typeof refreshAnchors==='function')refreshAnchors()}catch(_){}
+    }
+    function toggleMode(m){
+      const cur=modeOf();
+      apply(modeH(cur===m?'split':m),true);
+      try{if(navigator.vibrate)navigator.vibrate(8)}catch(_){}
+    }
+    btnMap.addEventListener('click',e=>{e.stopPropagation();toggleMode('map')});
+    btnPanel.addEventListener('click',e=>{e.stopPropagation();toggleMode('panel')});
+    /* 拖动框轴：实时改两区高度；松手吸附最近档位；轻点手柄回默认 */
+    let drag=null;
+    const onBtn=e=>!!(e.target&&e.target.closest&&e.target.closest('.msp-btn'));
+    sp.addEventListener('pointerdown',e=>{
+      if(sp.classList.contains('toasting')){sp.classList.remove('toasting');return}
+      if(e.pointerType==='mouse'&&e.button!==0)return;
+      if(onBtn(e))return;
+      e.preventDefault();
+      drag={id:e.pointerId,y0:e.clientY,h0:curH(),moved:0};
+      sp.classList.add('dragging');
+      try{sp.setPointerCapture(e.pointerId)}catch(_){}
+    },{passive:false});
+    sp.addEventListener('pointermove',e=>{
+      if(!drag||e.pointerId!==drag.id)return;
+      const dy=e.clientY-drag.y0;
+      drag.moved=Math.max(drag.moved,Math.abs(dy));
+      if(Math.abs(dy)>=2)apply(drag.h0+dy,false);
+    });
+    function endDrag(e){
+      if(!drag)return;
+      if(e&&e.pointerId!==undefined&&e.pointerId!==drag.id)return;
+      const d=drag;drag=null;sp.classList.remove('dragging');
+      if(d.moved<4){
+        apply(modeH('split'),true);
+      }else{
+        const h=curH(),u=axis();
+        const cands=[['min',minH()],['panel',u*0.38],['split',u*defRatio()],['map',u*0.66],['max',maxH()]];
+        let best=cands[0];
+        for(const c of cands){if(Math.abs(c[1]-h)<Math.abs(best[1]-h))best=c}
+        apply(clampH(best[1]),true);
+      }
+      try{if(navigator.vibrate)navigator.vibrate(8)}catch(_){}
+    }
+    sp.addEventListener('pointerup',endDrag);
+    sp.addEventListener('pointercancel',endDrag);
+    sp.addEventListener('keydown',e=>{
+      if(e.target!==sp)return;
+      if(e.key==='ArrowUp'){apply(curH()-24,true);e.preventDefault()}
+      else if(e.key==='ArrowDown'){apply(curH()+24,true);e.preventDefault()}
+      else if(e.key==='Home'){apply(modeH('map'),true);e.preventDefault()}
+      else if(e.key==='End'){apply(modeH('panel'),true);e.preventDefault()}
+      else if(e.key==='Enter'||e.key===' '){apply(modeH('split'),true);e.preventDefault()}
+    });
+    /* B 详情卡在手机上停靠面板区（禁止拖离，仍可点 × / 翻回A） */
+    function bindCard(){
+      const bc=$('bCard');if(!bc||bc._mNoDrag)return;
+      bc._mNoDrag=true;
+      bc.addEventListener('pointerdown',e=>{e.stopImmediatePropagation()},true);
+    }
+    bindCard();setTimeout(bindCard,0);
+    try{
+      new ResizeObserver(()=>{syncCard();updateUi()}).observe(rp);
+      new ResizeObserver(()=>{
+        const u=axis();if(u<10)return;
+        const target=clampH(u*(custom?ratio:defRatio()));
+        if(Math.abs(curH()-target)>1)apply(target,false);
+      }).observe(upper);
+    }catch(_){}
+    window.addEventListener('resize',()=>{clearTimeout(sp._rt);sp._rt=setTimeout(()=>apply(axis()*(custom?ratio:defRatio()),false),130)});
+    try{apply(axis()*ratio,false)}catch(_){}
+  })();
+
+  /* ================= 1) 操作反馈：内联到框轴条（深色条 2.6s 自动恢复，不遮挡画布与面板） ================= */
   (function toast(){
-    const el=document.createElement('div');el.className='mob-toast';el.id='mobToast';fw.appendChild(el);
+    const split=$('mSplit');if(!split)return;
+    const el=document.createElement('div');el.className='msp-toast';el.id='mobToast';el.setAttribute('role','status');el.setAttribute('aria-live','polite');
+    split.appendChild(el);
     let t=0;
     const orig=window.setHint;
     if(typeof orig==='function'){
@@ -7390,8 +7543,8 @@ window.addEventListener('resize',()=>{if(state.view==='canvas')fitCore();});
         const r=orig.apply(this,arguments);
         const txt=String(hint==null?'':hint).trim();
         if(txt){
-          el.textContent=txt;el.classList.add('show');
-          clearTimeout(t);t=setTimeout(()=>el.classList.remove('show'),2600);
+          el.textContent=txt;el.title=txt;split.classList.add('toasting');
+          clearTimeout(t);t=setTimeout(()=>split.classList.remove('toasting'),2600);
         }
         return r;
       };
