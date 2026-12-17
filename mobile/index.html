@@ -1266,76 +1266,106 @@ body.acc-open{overflow:hidden}
 </style>
 <style id="mobileCss">
 /* ============================================================================
-   手机版 v2（第二版）· 按手机竖屏排版重构：顶部紧凑栏 / 画布 43dvh / 面板常驻滚动 /
-   底部钢琴键时间轴 / 弹窗全屏或底部弹层且均可叉掉 / 触摸平移·双指缩放
+   手机版 v2.1（UX 优化）· 竖屏单屏架构：
+   顶部紧凑栏 → 当前工序条（在画布上方，不再遮挡图谱）→ 画布 → 操控/决策面板（内部滚动）→ 底部竹签琴键
+   触控目标：按钮 ≥36–42px；正文 12.5px；竹签键帽 30px 宽、横向滑动自动居中
    ============================================================================ */
 @media (max-width: 860px), (max-height: 500px) and (pointer: coarse){
-  html,body{height:100%;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+  html,body{height:100%;overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
   #app{height:100vh;height:100dvh;max-height:100dvh}
-  /* 顶部栏：单行不折断 */
-  header{height:46px;padding:0 8px;gap:5px;flex-wrap:nowrap}
-  header h1{font-size:14.5px;line-height:1.15;white-space:nowrap;letter-spacing:0;flex:none}
-  header .tag{font-size:9px;padding:2px 6px;white-space:nowrap;flex:none;margin-left:0}
+  button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+
+  /* ---------- 顶部栏 ---------- */
+  header{height:calc(48px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 8px 0;gap:6px;flex-wrap:nowrap}
+  header h1{font-size:14px;line-height:1.15;white-space:nowrap;letter-spacing:0;flex:none}
+  header .tag{font-size:9.5px;padding:2px 6px;white-space:nowrap;flex:none;margin-left:0}
   header .sp{flex:1;min-width:0}
-  header button{padding:6px 7px;font-size:10.5px;white-space:nowrap;border-radius:7px;min-height:30px;flex:none;line-height:1.1}
+  header button{padding:7px 10px;font-size:11.5px;white-space:nowrap;border-radius:9px;min-height:36px;flex:none;line-height:1.1;font-weight:700}
+  header button:active{background:#31435c}
 
-  /* 主分栏：画布在上、面板在下，面板内部滚动，时间轴贴底 */
+  /* ---------- 主分栏：画布在上（44dvh）、面板在下、时间轴贴底 ---------- */
   .upper{flex-direction:column;flex:1;min-height:0}
-  .leftPane{flex:0 0 43vh;flex:0 0 43dvh;min-height:220px;max-height:46vh;max-height:46dvh;height:43vh;height:43dvh;width:100%}
+  .leftPane{flex:0 0 45vh!important;flex:0 0 45dvh!important;height:45vh!important;height:45dvh!important;min-height:300px;max-height:48vh;max-height:48dvh;width:100%}
   .rightPane{flex:1 1 auto;min-height:0;width:100%;max-width:none;min-width:0;border-left:none;border-top:1px solid #d5dde6;box-shadow:none!important}
-  .rp-tabs{position:sticky;top:0;z-index:8;height:36px;padding:4px 8px;gap:5px}
-  .rp-tab{flex:1;justify-content:center;text-align:center;font-size:11px;padding:5px 8px;min-height:28px}
-  .rp-body{padding:9px 10px 28px;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
-  .rp-head{padding:9px 11px;border-radius:10px}
-  .rp-head .h1{font-size:13px;line-height:1.4}
-  .rp-head .h2,.rp-head .h3{font-size:10px;line-height:1.45}
-  .rp-foot{gap:6px}
-  .rp-btn{padding:7px 9px;font-size:11px;min-height:34px}
-  .rp-sec>h4{font-size:12px;padding:8px 10px}
-  .rp-sec .bd{padding:8px 10px}
-  .rp-kv{font-size:11px;line-height:1.65}
-  .rp-li{font-size:11px;line-height:1.65}
-  .rp-src{font-size:9.5px}
-  .chip{font-size:10px;padding:3px 7px;margin:2px 3px 2px 0}
-  .nx-sec,.acc-sec,.rp-judge{border-radius:10px}
-  .nx-tt{font-size:13px}
-  .nx-sel,select{font-size:11px;min-height:32px}
-  .five-row{gap:5px;padding:5px 0}
-  .five-row .q{font-size:11px}
-  .five-row .q small{font-size:9px}
-  .five-row button{min-width:42px;min-height:34px;font-size:11px}
-  .rp-note{min-height:64px;font-size:11px}
-  .rp-src,.acc-tbl{font-size:10px}
+  .rightPane .rp-tabs{position:sticky;top:0;z-index:8;height:46px;padding:5px 8px;gap:6px}
+  .rightPane .rp-tab{flex:1;justify-content:center;text-align:center;font-size:12.5px;padding:6px 8px;min-height:36px;display:flex;align-items:center;gap:4px}
+  .rightPane .rp-body{padding:10px 11px 32px;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
 
-  /* 画布/工作台顶栏与工具条紧凑化 */
+  /* ---------- 右面板排版与触控 ---------- */
+  .rightPane .rp-head{padding:11px 12px;border-radius:12px;gap:10px}
+  .rightPane .rp-head .h1{font-size:15px;line-height:1.4;gap:6px}
+  .rightPane .rp-head .h2,.rightPane .rp-head .h3{font-size:11.5px;line-height:1.5}
+  .rightPane .rp-head .rp-wheel{width:34px;height:34px;flex:0 0 34px}
+  .rightPane .rp-foot{gap:7px;margin-top:10px;flex-wrap:nowrap}
+  .rightPane .rp-btn{flex:1 1 0;min-width:0;min-height:42px;padding:8px 6px;font-size:12.5px;border-radius:10px;white-space:nowrap;line-height:1.2}
+  .rightPane .rp-sec{margin-top:12px;border-radius:12px}
+  .rightPane .rp-sec>h4{font-size:12.5px;padding:9px 12px;line-height:1.45}
+  .rightPane .rp-sec .bd{padding:9px 12px;font-size:12.5px;line-height:1.7}
+  .rightPane .rp-kv{gap:6px;margin:5px 0;font-size:12.5px;line-height:1.65}
+  .rightPane .rp-kv>.k{width:auto;min-width:36px;font-size:11.5px;flex:none}
+  .rightPane .rp-li{padding-left:12px;margin:4px 0;font-size:12.5px;line-height:1.7}
+  .rightPane .rp-src{font-size:10.5px;line-height:1.6}
+  .rightPane .chip{font-size:11.5px;padding:3px 8px;margin:2px 4px 2px 0}
+  .nx-sec,.acc-sec,.rp-judge{border-radius:12px}
+  .nx-main{gap:8px}
+  .nx-tt{font-size:14px}
+  .nx-reason{font-size:12.5px;line-height:1.65}
+  .nx-flags{gap:6px}
+  .nx-ch{min-height:36px;font-size:12px;padding:4px 10px}
+  .nx-sel,select{font-size:12.5px;min-height:38px;padding:4px 8px;border-radius:8px}
+  .rightPane .five-row{gap:8px;padding:8px 0}
+  .rightPane .five-row .q{font-size:12.5px;line-height:1.45}
+  .rightPane .five-row .q small{font-size:10.5px;line-height:1.4;margin-top:1px}
+  .rightPane .five-row button{min-width:50px;min-height:40px;font-size:13px;padding:4px 10px;border-radius:8px;font-weight:700}
+  .rp-note{min-height:76px;font-size:12.5px;line-height:1.6;padding:8px 10px}
+  .rightPane .rp-judge{padding:9px 10px}
+  .rightPane .rp-opt{font-size:12px;padding:6px 9px;min-height:34px}
+  .rightPane .rp-table{font-size:11.5px}
+  .rightPane .rp-title{font-size:13.5px}
+
+  /* ---------- 画布顶栏 / 当前工序条 / 工具条 ---------- */
   .workbench{padding:0}
-  .wb-top{padding:4px 8px 2px;gap:5px;min-height:30px}
-  .wb-top .title{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:92px;flex:none}
-  .wb-top .lp-time{font-size:9px;padding:1px 6px;max-width:calc(100% - 150px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .wb-top .back{padding:3px 7px;font-size:9.5px;min-height:26px;flex:none;white-space:nowrap}
-  .flowhint2{padding:2px 8px 0 8px;font-size:9px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .tools{right:6px;top:4px;gap:3px}
-  .tools button{padding:3px 6px;font-size:9.5px;min-height:26px;white-space:nowrap;border-radius:6px}
-  .flowwrap{touch-action:none;-webkit-user-select:none;user-select:none}
+  .wb-top{display:none!important}                 /* 与工序条/底部工具栏重复，省出 35px 给画布与面板 */
+  .flowhint2{display:none!important}              /* 原长提示在手机上被裁切且压画布：改为操作 Toast */
+  /* 画布底部留出 50px 给工具条（工具条由脚本挂到 .view），图谱取景/拖拽不会再有节点被遮 */
+  .flowwrap{left:0!important;right:0!important;top:0!important;bottom:50px!important;touch-action:none;-webkit-user-select:none;user-select:none}
   .flowsvg{touch-action:none}
 
-  /* 当前工序 HUD：可叉掉（× 触控尺寸 26px） */
-  .stepHud{left:8px;top:56px;max-width:calc(100% - 16px);padding:6px 31px 7px 8px;gap:3px;border-radius:9px;border-left-width:3px}
-  .stepHud .sh-l{gap:4px}
-  .sh-k{font-size:8.5px;padding:1px 5px}
-  .sh-name{font-size:11.5px;max-width:132px}
-  .sh-pd{font-size:8.5px;padding:1px 5px}
-  .sh-r{gap:4px 5px;font-size:9.5px}
-  .sh-grp{max-width:140px;font-size:9.5px}
-  .sh-tools{font-size:9.5px}
-  .sh-acc{font-size:9px;padding:1px 6px;max-width:150px}
-  .sh-accbtn,.sh-btn{padding:3px 8px;font-size:9.5px;min-height:27px;margin-left:0}
-  .stepHud .sh-r>.sh-btn{margin-left:auto}
-  .sh-x{right:4px;top:4px;width:26px;height:26px;font-size:17px}
+  /* 当前工序 HUD：移入画布上方普通文档流（单行 44px），不再遮盖浮标①/节点；× 关闭后画布自动变大 */
+  #stepHud.stepHud{position:relative;left:auto;top:auto;z-index:auto;flex:none;
+    display:flex;flex-direction:row;align-items:center;gap:6px;flex-wrap:nowrap;
+    width:100%;max-width:none;min-height:44px;margin:0;padding:0 46px 0 10px;box-sizing:border-box;
+    border:none;border-left:3px solid #0e7490;border-bottom:1px solid #dbe6ee;border-radius:0;
+    background:#fff;box-shadow:0 2px 6px rgba(15,40,60,.06)}
+  #stepHud .sh-l{display:flex;align-items:center;gap:6px;min-width:0;flex:1 1 auto;white-space:nowrap}
+  #stepHud .sh-k{display:none}                    /* 「当前工序」胶囊省去，名称本身+左侧色条已足够表达 */
+  #stepHud .sh-name{font-size:14px;font-weight:900;color:#16313e;max-width:48vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #stepHud .sh-pd{font-size:10px;padding:2px 7px;flex:none}
+  #stepHud .sh-r{display:flex;align-items:center;gap:6px;margin-left:auto;flex:none;flex-wrap:nowrap;font-size:11.5px;color:#51606f}
+  #stepHud .sh-grp,#stepHud .sh-tools,#stepHud .sh-accbtn,#stepHud .sh-btn{display:none} /* 验收/工具卡入口由底部常驻工具条承担 */
+  #stepHud .sh-acc{font-size:11px;padding:3px 8px;max-width:34vw}
+  #stepHud .sh-x{right:6px;top:50%;transform:translateY(-50%);width:32px;height:32px;min-width:32px;font-size:18px;border-radius:50%;border:1px solid #cdd9e4;background:#fff;color:#51606f;display:inline-flex;align-items:center;justify-content:center;padding:0}
+  #stepHud .sh-x:active{background:#eef4fa;color:#16313e}
+
+  /* 工具条改为画布底部悬浮胶囊条：按钮 36px 高、等宽，方便拇指点按 */
+  .tools{position:absolute;left:8px;right:8px;bottom:4px;top:auto;z-index:24;display:flex;align-items:center;gap:4px;
+    padding:4px;border-radius:13px;background:rgba(255,255,255,.94);border:1px solid #d7e0ea;box-shadow:0 4px 14px rgba(15,40,60,.14)}
+  .tools button{flex:1 1 0;min-width:0;min-height:36px;padding:0 4px;font-size:11.5px;font-weight:700;border-radius:9px;line-height:1.1;
+    background:#f4f7fb!important;border:1px solid #e1e8ef!important;color:#1f3346!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform .08s,background .12s}
+  .tools button:active{transform:scale(.96);background:#e6eef8!important}
+  .tools #zoomIn,.tools #zoomOut{flex:0 0 40px;font-size:17px;padding:0}
+  .tools #fit{flex:0 0 50px}
+
+  /* 操作反馈 Toast（替代被隐藏的 flowhint2） */
+  .mob-toast{position:absolute;left:50%;bottom:60px;transform:translateX(-50%) translateY(4px);max-width:calc(100% - 28px);
+    padding:6px 12px;border-radius:999px;background:rgba(20,28,43,.87);color:#fff;font-size:11.5px;line-height:1.45;
+    text-align:center;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:27;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .mob-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
   /* 画布浮标可点、PDCA 角标保持四分之一 */
-  .abn{font-size:10px;padding:3px 7px 3px 3px}
-  #mainPdca{left:-56px!important;top:-56px!important;width:120px!important;height:120px!important}
+  .abn{font-size:11px;padding:3px 8px 3px 4px}
+  #mainPdca{left:-52px!important;top:-52px!important;width:112px!important;height:112px!important}
   #mainPdca.open{left:calc(50% - min(44vw,200px))!important;top:calc(50% - min(44vw,200px))!important;
     width:min(88vw,400px)!important;height:min(88vw,400px)!important;z-index:78!important}
   #mainPdca.open .seg .big{font-size:23px}
@@ -1348,114 +1378,124 @@ body.acc-open{overflow:hidden}
   .pdca-x{right:12px;top:12px;width:38px;height:38px;font-size:24px;display:none}
   #mainPdca.open .pdca-x{display:flex}
 
-  /* 底部钢琴键时间轴：无滑轴 UI，竹签可滑动拨弄，选中向下凹陷 */
-  .timeline{padding:8px 8px calc(9px + env(safe-area-inset-bottom,0px))}
-  .tl-rail{left:8px!important;right:8px!important;top:-8px!important}
-  .tl-row{gap:5px}
-  .tl-sticks{gap:1px}
-  .tl-sticks .stick{height:96px;padding:3px 0 22px;border-radius:4px 4px 3px 3px}
+  /* ---------- 底部竹签琴键：无滑轴 UI；键帽 30px 宽可横向滑动，选中键自动居中，按下凹陷 ---------- */
+  .timeline{padding:9px 0 calc(9px + env(safe-area-inset-bottom,0px));touch-action:pan-x}
+  .tl-rail{left:8px!important;right:8px!important;top:-9px!important}
+  .tl-row{gap:6px;margin-top:0;overflow-x:auto;overflow-y:hidden;padding:0 8px;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x}
+  .tl-row::-webkit-scrollbar{display:none}
+  .tl-row>.tl-cat{flex:0 0 auto;min-width:0;display:flex;flex-direction:column;gap:0}
+  .tl-sticks{gap:2px}
+  .tl-sticks .stick{flex:0 0 30px!important;width:30px!important;min-width:30px!important;height:96px;padding:4px 0 22px;box-sizing:border-box;border-radius:6px 6px 3px 3px;touch-action:none}
   .tl-sticks .stick.cur,.tl-sticks .stick.pressing{transform:translateY(6px) scale(.97)}
-  .worker .w-in{left:-9.5px;top:93px;width:19px;height:23px}
-  .worker .w-in svg{width:19px;height:23px}
+  .tl-sticks .stick .sk-name{max-height:82px}
+  .worker .w-in{left:-9px;top:96px;width:19px;height:20px}
+  .worker .w-in svg{width:19px;height:20px}
 
-  /* 弹窗：全屏 / 底部弹层，统一大号 × 可叉掉 */
-  .tf-x,.acc-close,.tcard .tc-head .x,.miniflow .mh .mx,.scrollbox .sh .sx,.bc-x,.sh-x,.pdca-x{min-width:34px;min-height:34px;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation}
+  /* ---------- 弹窗：全屏 / 底部弹层，统一大号 × 可叉掉 ---------- */
+  .mob-mask{position:fixed;inset:0;background:rgba(10,20,35,.46);z-index:87;opacity:0;pointer-events:none;transition:opacity .2s}
+  .mob-mask.on{opacity:1;pointer-events:auto}
+  @keyframes mobSheetUp{from{transform:translateY(28px);opacity:.55}to{transform:translateY(0);opacity:1}}
   .tool-modal{padding:0}
   .tcard{width:100vw;height:100vh;height:100dvh;max-height:100dvh;border-radius:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
   .tcard .tc-head{position:sticky;top:0;z-index:5;padding:11px 10px;gap:8px}
-  .tcard .tc-head .num{font-size:9.5px;padding:2px 7px}
-  .tcard .tc-head .nm{font-size:15px;line-height:1.35}
-  .tcard .tc-head .en{font-size:10px}
-  .tcard .tc-head .x{width:38px;height:38px;min-width:38px;font-size:26px;margin-left:auto;flex:none;border-radius:50%;background:rgba(255,255,255,.18)}
-  .tcard .tc-body{padding:12px 12px calc(20px + env(safe-area-inset-bottom,0px))}
+  .tcard .tc-head .num{font-size:10px;padding:2px 7px}
+  .tcard .tc-head .nm{font-size:16px;line-height:1.35}
+  .tcard .tc-head .en{font-size:10.5px}
+  .tcard .tc-head .x{width:40px;height:40px;min-width:40px;font-size:26px;margin-left:auto;flex:none;border-radius:50%;background:rgba(255,255,255,.2);display:inline-flex;align-items:center;justify-content:center;line-height:1}
+  .tcard .tc-body{padding:12px 12px calc(22px + env(safe-area-inset-bottom,0px))}
   .tcard .tc-pic img{max-width:100%;height:auto}
-  .tcard table{font-size:10.5px}
+  .tcard table{font-size:11.5px}
   .tcard td{padding:5px}
-  .tcard .sec h4{font-size:10.5px}
+  .tcard .sec h4{font-size:11.5px}
 
   .acc-panel{width:100vw!important;height:100vh;height:100dvh!important;max-height:100dvh;margin:0;border-radius:0}
-  .acc-head{padding:9px 10px;gap:8px}
-  .acc-tt b{font-size:14px}
-  .acc-close{width:40px;height:40px;min-width:40px;font-size:25px;border-radius:50%}
+  .acc-head{padding:10px 10px 8px;gap:8px}
+  .acc-tt b{font-size:15px}
+  .acc-close{width:40px;height:40px;min-width:40px;font-size:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;line-height:1}
   .acc-bar{padding:6px 8px;gap:5px}
   .acc-tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;scrollbar-width:none}
   .acc-tabs::-webkit-scrollbar{display:none}
-  .acc-tabs button{flex:0 0 auto;white-space:nowrap;font-size:10.5px;padding:6px 8px}
-  .acc-search{font-size:11px;height:34px;padding:6px 8px}
+  .acc-tabs button{flex:0 0 auto;white-space:nowrap;font-size:11.5px;padding:7px 10px;min-height:34px}
+  .acc-search{font-size:12px;height:38px;padding:6px 10px}
   .acc-main{flex-direction:column}
-  .acc-side{flex:0 0 auto;max-height:30vh;max-height:30dvh;overflow:auto;border-right:none;border-bottom:1px solid #e2e8ef;-webkit-overflow-scrolling:touch}
-  .acc-detail{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:10px 11px}
-  .acc-foot{padding:6px 10px calc(7px + env(safe-area-inset-bottom,0px));font-size:9.5px}
-  .ad-head h3{font-size:14px}
+  .acc-side{flex:0 0 auto;max-height:32vh;max-height:32dvh;overflow:auto;border-right:none;border-bottom:1px solid #e2e8ef;-webkit-overflow-scrolling:touch}
+  .acc-detail{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:10px 12px}
+  .acc-foot{padding:6px 10px calc(8px + env(safe-area-inset-bottom,0px));font-size:10px}
+  .ad-head h3{font-size:15px}
   .ad-grid{grid-template-columns:1fr}
-  .ad-block h4{font-size:11px}
-  .ad-std li,.ad-full{font-size:10.5px}
-  .acc-rec{font-size:10.5px;padding:6px 8px}
+  .ad-block h4{font-size:12px}
+  .ad-std li,.ad-full{font-size:11.5px;line-height:1.65}
+  .acc-rec{font-size:11.5px;padding:7px 9px}
 
-  /* 工具卡集合包：手机底部弹层 */
+  /* 工具卡集合包：手机底部弹层 + 遮罩 + 上滑动画 */
   .tfolder{position:fixed!important;left:8px!important;right:8px!important;top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;
     width:auto!important;max-height:70vh;max-height:70dvh;height:auto;min-height:0;z-index:88!important;border-radius:14px!important;
     box-shadow:0 -10px 40px rgba(10,25,45,.35)!important}
-  .tfolder.on{display:flex}
+  .tfolder.on{display:flex;animation:mobSheetUp .22s cubic-bezier(.22,1,.36,1)}
   .tf-tab{padding:9px 12px;gap:6px}
-  .tf-tab b{font-size:12px}
-  .tf-tab small{font-size:9px}
-  .tf-x{right:8px;top:8px;width:34px;height:34px;min-width:34px;font-size:22px;border-radius:50%}
-  .tf-step{padding:6px 12px;font-size:10.5px}
+  .tf-tab b{font-size:13px}
+  .tf-tab small{font-size:9.5px}
+  .tf-x{right:8px;top:8px;width:38px;height:38px;min-width:38px;font-size:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+  .tf-step{padding:6px 12px;font-size:11px}
   .tf-cats{gap:5px;padding:6px 10px;overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .tf-cat{white-space:nowrap;font-size:10px;padding:4px 8px}
+  .tf-cat{white-space:nowrap;font-size:11px;padding:5px 9px;min-height:32px}
   .tf-bodywrap{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
   .tf-body{padding:8px 10px calc(12px + env(safe-area-inset-bottom,0px));grid-template-columns:repeat(auto-fill,minmax(138px,1fr))!important}
-  .tfc{min-height:74px}
-  .tfc .nm{font-size:10.5px}
-  .tfc .en{font-size:8.5px}
+  .tfc{min-height:76px}
+  .tfc .nm{font-size:11.5px}
+  .tfolder .tf-wires{display:none!important}   /* 桌面端跨层虚线在手机底部弹层里会横穿分类/card，隐藏；本工序卡片仍有高亮与「本工序」角标 */
+  .tfc .en{font-size:9px}
 
-  /* 全屏知识导图：竖屏手风琴重排，不再横向挤压成竖条 */
+  /* 全屏知识导图：竖屏手风琴重排（不再横向挤压成竖条） */
   .mind-mask{background:rgba(15,27,45,.5)!important}
-  .mind-panel{left:0!important;top:0!important;width:100vw!important;height:100vh;height:100dvh!important;max-height:100dvh!important;
-    border-radius:0!important;transform:none!important;border:none!important}
+  .mind-panel{left:0!important;top:0!important;width:100vw!important;height:100vh;height:100dvh!important;max-height:100dvh!important;border-radius:0!important;transform:none!important;border:none!important}
   .mind-panel.on{transform:none!important}
-  .mp-head{position:relative;padding:10px 52px 9px 10px;gap:6px;align-items:center}
-  .mp-head h2{font-size:14px;line-height:1.35;flex:1 1 100%;padding-right:0;margin:0}
-  .mp-sub{font-size:9.5px;flex:1 1 100%;margin-top:-3px}
+  .mp-head{position:relative;padding:10px 54px 9px 10px;gap:6px;align-items:center}
+  .mp-head h2{font-size:14.5px;line-height:1.35;flex:1 1 100%;padding-right:0;margin:0}
+  .mp-sub{font-size:10px;flex:1 1 100%;margin-top:-3px}
   .mp-head .sp{display:none}
-  .mp-count{font-size:9.5px;min-width:0;flex:none;order:2}
-  .mp-head input{flex:1 1 100%;min-width:0;width:100%;font-size:11.5px;padding:8px 10px;height:36px}
-  .mp-head button{font-size:10.5px;padding:6px 8px;min-height:32px;white-space:nowrap;flex:none}
-  .mp-head button.mp-close{position:absolute;right:9px;top:9px;width:36px;height:36px;border-radius:50%;padding:0;overflow:hidden;font-size:0;color:transparent!important;background:#c0392b!important;border-color:#e57368!important;display:flex;align-items:center;justify-content:center;z-index:6}
-  .mp-head button.mp-close::before{content:'×';font-size:24px;font-weight:900;color:#fff;line-height:1}
-  .mp-body{padding:10px 9px calc(28px + env(safe-area-inset-bottom,0px));overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-  .mp-hint{font-size:10px;line-height:1.55;margin-bottom:8px}
+  .mp-count{font-size:10px;min-width:0;flex:none;order:2}
+  .mp-head input{flex:1 1 100%;min-width:0;width:100%;font-size:12px;padding:8px 10px;height:38px}
+  .mp-head button{font-size:11px;padding:6px 9px;min-height:34px;white-space:nowrap;flex:none}
+  .mp-head button.mp-close{position:absolute;right:9px;top:9px;width:40px;height:40px;border-radius:50%;padding:0;overflow:hidden;font-size:0;color:transparent!important;background:#c0392b!important;border-color:#e57368!important;display:flex;align-items:center;justify-content:center;z-index:6}
+  .mp-head button.mp-close::before{content:'×';font-size:26px;font-weight:900;color:#fff;line-height:1}
+  .mp-body{padding:10px 10px calc(28px + env(safe-area-inset-bottom,0px));overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .mp-hint{font-size:11px;line-height:1.55;margin-bottom:8px}
   .mp-tree .mn-row{display:block}
   .mp-tree .mn-wrap{display:flex;width:100%;min-width:0}
-  .mp-tree .mn{max-width:100%;width:100%;box-sizing:border-box;white-space:normal;font-size:11.5px;padding:6px 8px;gap:5px;display:flex}
-  .mp-tree .mn.root{font-size:12.5px;padding:9px 10px}
+  .mp-tree .mn{max-width:100%;width:100%;box-sizing:border-box;white-space:normal;font-size:12.5px;padding:7px 8px;gap:5px;display:flex}
+  .mp-tree .mn.root{font-size:13.5px;padding:9px 10px}
   .mp-tree .mn-label{white-space:normal;word-break:break-word;line-height:1.45;flex:1;min-width:0}
-  .mp-tree .mn-badge{flex:none;font-size:9px}
-  .mp-tree .mn-toggle{width:20px;height:20px;flex:0 0 20px}
+  .mp-tree .mn-badge{flex:none;font-size:9.5px}
+  .mp-tree .mn-toggle{width:24px;height:24px;flex:0 0 24px}
   .mp-tree .mn-children{margin-left:7px}
   .mp-tree .mn-children>.mn-row{padding:2px 0 2px 11px}
   .mp-tree .mn-children>.mn-row::before{width:11px}
-  .mp-legend{gap:5px 10px;font-size:9.5px;margin:6px 0 10px}
+  .mp-legend{gap:5px 10px;font-size:10px;margin:6px 0 10px}
 
-  /* 小浮窗 */
+  /* 小浮窗 / B 详情框 / 卷轴 */
   .miniflow{position:fixed!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%);max-width:calc(100vw - 12px);max-height:80dvh;overflow:auto;-webkit-overflow-scrolling:touch;z-index:96!important}
   .miniflow .msvg{max-width:100%;height:auto}
-  .miniflow .mh .mx{width:34px;height:34px;font-size:22px}
-  .b-card{width:min(336px,calc(100vw - 14px));max-width:calc(100vw - 14px);max-height:60dvh;overflow:auto}
-  .bc-x{width:34px;height:34px;min-width:34px;font-size:20px;top:2px;right:2px}
-  .b-card .bc-flip{top:2px;right:38px;height:34px;font-size:10px;padding:0 7px}
-  .b-card h5{padding-right:102px}
-  .scrollbox .sh .sx{width:34px;height:34px;font-size:22px}
+  .miniflow .mh .mx{width:38px;height:38px;min-width:38px;font-size:23px;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+  .b-card{width:min(336px,calc(100vw - 14px));max-width:calc(100vw - 14px);max-height:62dvh;overflow:auto;-webkit-overflow-scrolling:touch}
+  .b-card .bc-x{width:36px;height:36px;min-width:36px;top:2px;right:2px;font-size:21px;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+  .b-card .bc-flip{top:2px;right:40px;height:36px;font-size:10.5px;padding:0 8px}
+  .b-card h5{padding-right:108px}
+  .scrollbox .sh .sx{width:38px;height:38px;min-width:38px;font-size:22px;display:inline-flex;align-items:center;justify-content:center;line-height:1}
 }
 
-/* 超窄手机（≤400px）：隐藏胶囊独立标识（标题/页面标题仍带手机版信息由文档区分），保证返回队长/全屏导图完整可点 */
+/* 矮屏手机（≤700px 高）：画布占比略增，保证画布可视高度 ≥210px 而面板仍可滚动 */
+@media (max-width: 860px) and (max-height: 700px){
+  .leftPane{flex:0 0 48vh!important;flex:0 0 48dvh!important;height:48vh!important;height:48dvh!important;max-height:50vh;max-height:50dvh}
+}
+
+/* 超窄手机（≤400px）：压缩头部但保留「手机版」标识与全部按钮，避免裁切 */
 @media (max-width: 400px){
-  header{padding:0 6px;gap:4px}
-  header h1{font-size:13px;letter-spacing:-.2px}
-  header .tag{display:inline-flex;align-items:center;font-size:8.5px;padding:1px 5px;line-height:1.3}
-  header button{font-size:9.5px;padding:5px 6px;min-height:29px}
-  .stepHud{top:50px}
+  header{padding:env(safe-area-inset-top,0px) 6px 0;gap:4px}
+  header h1{font-size:12.5px;letter-spacing:-.2px}
+  header .tag{font-size:8.5px;padding:1px 5px;line-height:1.3}
+  header button{font-size:10.5px;padding:6px 7px;min-height:34px;border-radius:8px}
 }
 
 </style>
@@ -7270,30 +7310,222 @@ window.addEventListener('resize',()=>{if(state.view==='canvas')fitCore();});
 
 </script>
 <script id="mobileJs">
-/* 手机版 v2：触摸手势（单指平移 / 双指缩放 / 点按节点）+ 弹层重挂载 */
+/* 手机版 v2.1（UX 优化）：触摸手势 + 画布上方工序条 + 操作 Toast + 竹签琴键横向滑动/自动居中 + 工具包遮罩 */
 (function(){
-  /* 1) 工具卡集合包移到 body：避免被画布 flowwrap 的 touch-action 影响内部滚动 */
-  try{
-    const origOpen=window.openToolFolder;
-    if(typeof origOpen==='function'){
-      window.openToolFolder=function(){
-        const r=origOpen.apply(this,arguments);
-        const tf=document.getElementById('toolFolder');
-        if(tf&&tf.parentElement!==document.body)document.body.appendChild(tf);
+  const fw=document.querySelector('.flowwrap');if(!fw)return;
+  const $=id=>document.getElementById(id);
+  const row=$('tlRow'), tl=$('timeline');
+
+  /* ================= 0) 当前工序条移到画布上方普通文档流（不再压住浮标/节点） ================= */
+  (function moveHud(){
+    const hud=$('stepHud'), wb=document.querySelector('.workbench'), view=wb?wb.querySelector('.view'):null;
+    if(!hud||!wb)return;
+    if(hud.parentElement!==wb)wb.insertBefore(hud,view||null);
+    let wasOff=hud.classList.contains('off');
+    new MutationObserver(()=>{
+      const off=hud.classList.contains('off');
+      if(off===wasOff)return;
+      wasOff=off;
+      requestAnimationFrame(()=>{
+        try{applyView()}catch(_){}
+        try{if(typeof refreshAnchors==='function')refreshAnchors()}catch(_){}
+      });
+    }).observe(hud,{attributes:true,attributeFilter:['class']});
+  })();
+
+  /* ================= 0b) 工具条移出 flowwrap：挂在 .view 底部独立条带（不遮挡画布与节点） ================= */
+  (function dockTools(){
+    const view=document.querySelector('.workbench > .view')||document.querySelector('#viewAll');
+    const tools=document.querySelector('.tools');
+    if(view&&tools&&tools.parentElement!==view)view.appendChild(tools);
+  })();
+
+  /* ================= 0c) 手机取景：按画布实际可视区（已扣除工序条/工具条）适配首屏，
+     并把画布双浮标夹在画布内，避免被工序条裁掉或压住节点文字 ================= */
+  (function fitMobile(){
+    const origHome=window.homeView;
+    if(typeof origHome==='function'){
+      window.homeView=function(){
+        const r=svgBox(),W=r.width||1200,H=r.height||700;
+        const s=Math.max(.17,Math.min(.95,Math.min(W*0.47,H*0.47)/545));
+        return {tx:W/2,ty:H/2,sc:s};
+      };
+    }
+    const origRA=window.refreshAnchors;
+    if(typeof origRA==='function'){
+      window.refreshAnchors=function(){
+        const r=origRA.apply(this,arguments);
+        try{
+          const fl=document.querySelector('.flowwrap');if(!fl)return r;
+          const f=fl.getBoundingClientRect();
+          document.querySelectorAll('#anchorLayer .abn-s1,#anchorLayer .abn-s8').forEach(el=>{
+            if(el.style.display==='none')return;
+            const b=el.getBoundingClientRect();if(!b.width)return;
+            let dx=0,dy=0;
+            if(b.top<f.top+5)dy=f.top+5-b.top;
+            else if(b.bottom>f.bottom-5)dy=f.bottom-5-b.bottom;
+            if(b.left<f.left+5)dx=f.left+5-b.left;
+            else if(b.right>f.right-5)dx=f.right-5-b.right;
+            if(dx||dy){
+              const l=parseFloat(el.style.left),t=parseFloat(el.style.top);
+              if(Number.isFinite(l)&&Number.isFinite(t)){
+                el.style.left=(l+dx).toFixed(1)+'px';el.style.top=(t+dy).toFixed(1)+'px';
+              }
+            }
+          });
+        }catch(_){}
         return r;
       };
     }
-  }catch(e){}
+    try{focusHome(false)}catch(_){}
+  })();
 
-  /* 2) 画布触摸：单指拖动平移、双指捏合缩放（围绕两指中点）、节点/空白轻点仍走原 click */
-  const fw=document.querySelector('.flowwrap');if(!fw)return;
+  /* ================= 1) 操作反馈 Toast（替代手机上被隐藏的长提示条） ================= */
+  (function toast(){
+    const el=document.createElement('div');el.className='mob-toast';el.id='mobToast';fw.appendChild(el);
+    let t=0;
+    const orig=window.setHint;
+    if(typeof orig==='function'){
+      window.setHint=function(hint){
+        const r=orig.apply(this,arguments);
+        const txt=String(hint==null?'':hint).trim();
+        if(txt){
+          el.textContent=txt;el.classList.add('show');
+          clearTimeout(t);t=setTimeout(()=>el.classList.remove('show'),2600);
+        }
+        return r;
+      };
+    }
+  })();
+
+  /* ================= 2) 工具卡集合包：重挂 body + 半透明遮罩（点遮罩关闭） ================= */
+  (function toolFolderMask(){
+    const mask=document.createElement('div');mask.className='mob-mask';mask.id='mobTfMask';document.body.appendChild(mask);
+    let obs=null;
+    function sync(){
+      const tf=$('toolFolder');
+      if(tf&&tf.parentElement!==document.body)document.body.appendChild(tf);
+      mask.classList.toggle('on',!!(tf&&tf.classList.contains('on')));
+    }
+    function bind(){
+      const tf=$('toolFolder');if(!tf||obs)return;
+      obs=new MutationObserver(sync);obs.observe(tf,{attributes:true,attributeFilter:['class']});sync();
+    }
+    mask.addEventListener('click',()=>{
+      const c=$('tfClose');
+      if(c)c.click();else if(typeof closeToolFolder==='function')closeToolFolder();
+    });
+    const orig=window.openToolFolder;
+    if(typeof orig==='function'){
+      window.openToolFolder=function(){
+        const r=orig.apply(this,arguments);
+        sync();setTimeout(sync,0);
+        return r;
+      };
+    }
+    new MutationObserver(()=>{if($('toolFolder'))bind();}).observe(document.body,{childList:true});
+    bind();sync();
+  })();
+
+  /* ================= 3) 竹签琴键：横向滑动 + 选中自动居中 + 剪影跟随 + 滑到边缘自动滚键 ================= */
+  let pressing=false;
+  (function pianoBed(){
+    if(!row)return;
+    function curKey(){return row.querySelector('.tl-sticks .stick.cur');}
+    function alignWorker(){
+      const st=curKey(),wk=$('worker'),rail=$('tlRail');
+      if(!st||!wk||!rail)return;
+      const sr=st.getBoundingClientRect(),rr=rail.getBoundingClientRect();
+      if(!rr.width)return;
+      wk.style.transform='translateX('+(sr.left+sr.width/2-rr.left).toFixed(1)+'px)';
+    }
+    function centerKey(smooth){
+      const st=curKey();if(!st)return;
+      const rr=row.getBoundingClientRect(),sr=st.getBoundingClientRect();
+      if(!rr.width)return;
+      const max=Math.max(0,row.scrollWidth-row.clientWidth);
+      const target=row.scrollLeft+((sr.left+sr.width/2)-(rr.left+rr.width/2));
+      const left=Math.max(0,Math.min(max,target));
+      if(Math.abs(left-row.scrollLeft)<1)return;
+      try{row.scrollTo({left,behavior:smooth?'smooth':'auto'})}catch(_){row.scrollLeft=left}
+    }
+    row.addEventListener('scroll',alignWorker,{passive:true});
+
+    /* 包装 placeWorker：滑轴隐藏后剪影按选中琴键当前屏幕位置对齐（横向滚动后仍跟随） */
+    const _pw=window.placeWorker;
+    if(typeof _pw==='function'){
+      window.placeWorker=function(idx){const r=_pw.apply(this,arguments);alignWorker();return r;};
+    }
+    /* 包装 setStep：切换工序后重置面板滚动到顶、选中键自动滚入居中、剪影对齐 */
+    const _ss=window.setStep;
+    if(typeof _ss==='function'){
+      window.setStep=function(){
+        const before=typeof curIdx!=='undefined'?curIdx:-1;
+        const r=_ss.apply(this,arguments);
+        const body=$('rpBody');
+        if(body&&typeof curIdx!=='undefined'&&curIdx!==before)body.scrollTop=0;
+        requestAnimationFrame(alignWorker);
+        setTimeout(()=>{if(!pressing){centerKey(true);alignWorker();}},60);
+        return r;
+      };
+    }
+
+    /* 按住竹签滑动拨弄时：手指靠近左右边缘 → 自动滚动琴键条并继续拾取手指下的新键 */
+    let drag=null;
+    row.addEventListener('pointerdown',e=>{
+      if(e.pointerType==='mouse'&&e.button!==0)return;
+      pressing=true;
+      drag={x:e.clientX,y:e.clientY,id:e.pointerId,dir:0,raf:0};
+    },{passive:true});
+    window.addEventListener('pointermove',e=>{
+      if(!drag||e.pointerId!==drag.id)return;
+      drag.x=e.clientX;drag.y=e.clientY;
+      const rr=row.getBoundingClientRect();
+      const edge=Math.min(36,rr.width*0.13);
+      drag.dir=e.clientX>rr.right-edge?1:(e.clientX<rr.left+edge?-1:0);
+      if(drag.dir&&!drag.raf){
+        const tick=()=>{
+          if(!drag||!drag.dir){if(drag)drag.raf=0;return}
+          const max=Math.max(0,row.scrollWidth-row.clientWidth);
+          const before=row.scrollLeft;
+          row.scrollLeft=Math.max(0,Math.min(max,before+drag.dir*5));
+          if(row.scrollLeft!==before){
+            /* 主动让钢琴键逻辑重新按手指坐标拾取新露出的琴键（pointer capture 挂在 row 上） */
+            try{row.dispatchEvent(new PointerEvent('pointermove',{pointerId:drag.id,pointerType:'touch',clientX:drag.x,clientY:drag.y,bubbles:false,cancelable:true}))}catch(_){}
+          }
+          drag.raf=requestAnimationFrame(tick);
+        };
+        drag.raf=requestAnimationFrame(tick);
+      }
+    },{passive:true});
+    const endDrag=e=>{
+      if(!drag)return;
+      if(e&&e.pointerId!==undefined&&e.pointerId!==drag.id)return;
+      if(drag.raf)cancelAnimationFrame(drag.raf);
+      drag=null;
+      setTimeout(()=>{pressing=false;centerKey(true);alignWorker();},90);
+    };
+    window.addEventListener('pointerup',endDrag,{passive:true});
+    window.addEventListener('pointercancel',endDrag,{passive:true});
+
+    /* 键帽变宽（30px）后重排竹签文字（字号/双列自适应），并初始化居中/剪影 */
+    let rt=0;
+    const relayout=()=>{
+      try{if(typeof layoutStickText==='function')layoutStickText()}catch(_){}
+      centerKey(false);alignWorker();
+    };
+    requestAnimationFrame(()=>requestAnimationFrame(relayout));
+    window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(relayout,140)});
+  })();
+
+  /* ================= 4) 画布触摸：单指拖动平移、双指捏合缩放（围绕两指中点）、节点/空白轻点仍走原 click ================= */
   const pts=new Map();
   let pan=null,pinch=null,movedTouch=false;
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   const isUI=t=>{
     const el=t&&t.closest?t:(t&&t.nodeType===1?t:null);
     if(!el)return false;
-    return !!el.closest('.b-card,.tfolder,.tool-modal,.acc-modal,.mind-panel,.miniflow,.tools,.stepHud,#mainPdca,.anchorLayer,button,input,textarea,select,.flowhint2');
+    return !!el.closest('.b-card,.tfolder,.tool-modal,.acc-modal,.mind-panel,.miniflow,.tools,.stepHud,#mainPdca,.anchorLayer,button,input,textarea,select,.flowhint2,.mob-toast');
   };
   const inCanvas=t=>t===fw||t===camStage||t===svg||(svg&&svg.contains&&svg.contains(t));
   function startPinch(){
@@ -7368,7 +7600,7 @@ window.addEventListener('resize',()=>{if(state.view==='canvas')fitCore();});
   window.addEventListener('pointerup',endTouch,{passive:true});
   window.addEventListener('pointercancel',endTouch,{passive:true});
 
-  /* 2b) 手机无右键：长按 B 状态节点 520ms = 右键翻回 A（复用 contextmenu 逻辑） */
+  /* ================= 5) 手机无右键：长按 B 状态节点 520ms = 右键翻回 A（复用 contextmenu 逻辑） ================= */
   let lpTimer=0,lpInfo=null,suppressClick=0;
   fw.addEventListener('pointerdown',e=>{
     if(e.pointerType!=='touch')return;
@@ -7393,7 +7625,7 @@ window.addEventListener('resize',()=>{if(state.view==='canvas')fitCore();});
   window.addEventListener('pointercancel',e=>{if(e.pointerType==='touch')cancelLp()},{passive:true});
   fw.addEventListener('click',e=>{if(suppressClick&&performance.now()<suppressClick){suppressClick=0;e.stopPropagation();e.preventDefault()}},true);
 
-  /* 3) 双指轻触页面时不触发浏览器原生缩放（部分 WebView 仍会响应 gesture 事件） */
+  /* ================= 6) 双指轻触页面时不触发浏览器原生缩放（部分 WebView 仍会响应 gesture 事件） ================= */
   ['gesturestart','gesturechange','gestureend'].forEach(t=>{
     document.addEventListener(t,e=>{if(e.target&&e.target.closest&&e.target.closest('.flowwrap'))e.preventDefault()},{passive:false});
   });

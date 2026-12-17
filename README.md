@@ -1,17 +1,17 @@
-# 一线主管辅助系统 · 双版本（电脑版 v1 / 手机版 v2）
+# 一线主管辅助系统 · 双版本（电脑版 v1 / 手机版 v2.1）
 
 > 把一线主管的「目标 → 计划 → 早会宣导 → 现场检查 → 复检统计 → 复盘改善」日循环，压缩进一张**磨盘图谱**和一条**竹签琴键时间轴**。
 
 | 版本（命名备注） | 在线体验 | 仓库入口 | Release / Tag | 适用场景 |
 | --- | --- | --- | --- | --- |
 | 🖥 **电脑版 v1（Desktop）** | <https://mkeavan785-sudo.github.io/supervisor-assistant/> | [`index.html`](index.html) | [`v1.0-desktop`](https://github.com/mkeavan785-sudo/supervisor-assistant/releases/tag/v1.0-desktop) · 附件 `supervisor-assistant-desktop-v1.0.html` | 桌面 Chrome / Edge（1440×900 及以上）；保留窄屏响应式 |
-| 📱 **手机版 v2（Mobile · 第二版）** | <https://mkeavan785-sudo.github.io/supervisor-assistant/mobile/> | [`mobile/index.html`](mobile/index.html) | [`v2.0-mobile`](https://github.com/mkeavan785-sudo/supervisor-assistant/releases/tag/v2.0-mobile) · 附件 `supervisor-assistant-mobile-v2.0.html` | 手机竖屏（360–430px 为主）；触摸手势 + 独立手机排版 |
+| 📱 **手机版 v2.1（Mobile · 第二版 UX 优化）** | <https://mkeavan785-sudo.github.io/supervisor-assistant/mobile/> | [`mobile/index.html`](mobile/index.html) | [`v2.1-mobile`](https://github.com/mkeavan785-sudo/supervisor-assistant/releases/tag/v2.1-mobile) · 附件 `supervisor-assistant-mobile-v2.1.html`（历史版 [`v2.0-mobile`](https://github.com/mkeavan785-sudo/supervisor-assistant/releases/tag/v2.0-mobile)） | 手机竖屏（360–430px 为主）；触摸手势 + 独立手机排版与 UX 优化 |
 
 **两版均为单文件 HTML（自包含、零外部请求、内嵌全部图片），可按需选择对应版本打开或发送给同事。** 同源部署时共享浏览器 `localStorage` 进度。
 
 ## 预览
 
-| 🖥 电脑版 v1 | 📱 手机版 v2（第二版） |
+| 🖥 电脑版 v1 | 📱 手机版 v2.1（第二版 · UX 优化） |
 | --- | --- |
 | ![电脑版预览](assets/preview.png) | ![手机版预览](assets/preview-mobile.png) |
 
@@ -26,16 +26,32 @@
 - **明日工序判断**：基于完成状态、未闭环异常、养护期、物料到位情况、班组连续性给出明日预测与置信度，支持人工覆盖与备料核对。
 - **纯前端单文件**：无框架依赖与外部请求，图片/工具卡全部内嵌，离线双击即用。
 
-## 手机版 v2 专属（Mobile · 第二版）
+## 手机版 v2.1 专属（Mobile · 第二版 UX 优化）
 
-- 按手机竖屏排版重构：顶部紧凑栏 → 画布 `43dvh` → 操控/决策面板（吸顶页签 + 内部滚动）→ 贴底竹签琴键时间轴；≤400px 头部自动收紧保证按钮完整。
+### 画布不再被遮挡
+- **当前工序条在画布上方**（普通文档流单行 44px）：`工序名 + PDCA + 📐 数值/表数 + ×`；不再压住 ①/⑧ 浮标和顶部节点；关闭 × 画布自动增高 44px，切工序自动恢复。
+- **工具条独立条带**：画布下方悬浮胶囊条（与画布零重叠）：`工具卡包 / 验收标准 / ＋ / － / 全览`，按钮高 36px、拇指可达，不再遮挡底部节点。
+- **首屏自动适配**：按真实画布可视区取景，`①今天 / ⑧明日` 浮标自动夹在画布内、不被裁切。
+- **操作反馈 Toast**：原被裁切压画布的长提示隐藏，操作后画布底部弹出短 Toast，约 2.6 秒自动淡出。
+
+### 竹签琴键（30px 宽 · 可横向滑动）
+- 键帽 30px 宽（原 ~11px）、高 96px，一屏约 11–12 键，**左右可滑动**；文字自动重排（长工序名双列显示、零裁切）。
+- **点选/切工序后选中键自动滚入居中**（到边界贴边完整可见）；按住滑到边缘会自动滚向远处工序并连续选键，一根手指可从第 1 道拨到第 30 道。
+- 黑剪影跟随选中键，位于键帽下半部、文字下方。
+
+### 可读性与触控
+- 面板正文 **12.5px / 行高 1.7**、标题 15px；页签 46px、「上一/下一/标记完成」42px、五问 50×40px、下拉 38px、关闭 × 36–40px。
+- 顶部栏 48px（适配安全区），按钮 36px；≤400px 自动收紧且不裁切。
+- 矮屏（≤700px 高）自动提高画布占比；360×640 / 390×844 / 430×932 / 768×1024 均无横向/纵向溢出。
+
+### 弹层与手势
 - 触摸手势：**单指拖动画布平移、双指捏合缩放（围绕两指中点）、点按节点/按钮、点空白弹性回队长**；竹签琴键按住跨键滑动拨弄。
-- 手机无右键场景：**长按 B 状态节点 520ms = 右键翻回 A**；B 卡内另有「↩ 翻回A」按钮。
-- 弹窗适配：工具卡集合包 → 底部弹层；工具卡 / 验收库 / 知识导图 / PDCA / 流程图 → 全屏或居中适配；知识导图树在手机改为竖排手风琴，搜索/展开/收起触摸可用。
+- 手机无右键：**长按 B 状态节点 520ms = 右键翻回 A**；B 卡内另有「↩ 翻回A」按钮。
+- 工具卡集合包底部弹层带半透明遮罩（点遮罩或 × 关闭）与上滑动画；验收库 / 工具卡 / 知识导图 / PDCA / 流程图全屏或居中适配；导图树竖排手风琴。
 
 ## 快速开始
 
-1. 在线打开：[电脑版 v1](https://mkeavan785-sudo.github.io/supervisor-assistant/) ｜ [手机版 v2](https://mkeavan785-sudo.github.io/supervisor-assistant/mobile/)；
+1. 在线打开：[电脑版 v1](https://mkeavan785-sudo.github.io/supervisor-assistant/) ｜ [手机版 v2.1](https://mkeavan785-sudo.github.io/supervisor-assistant/mobile/)；
 2. 或从对应 Release 下载附件，或使用仓库中对应入口文件直接用浏览器打开（离线可用）。
 
 ## 目录结构
@@ -44,27 +60,28 @@
 .
 ├── index.html                         # 🖥 电脑版 v1（Desktop，自包含单文件）
 ├── mobile/
-│   └── index.html                     # 📱 手机版 v2（Mobile · 第二版，自包含单文件）
+│   └── index.html                     # 📱 手机版 v2.1（Mobile · 第二版 UX 优化，自包含单文件）
 ├── assets/
 │   ├── preview.png                    # 电脑版预览图
-│   └── preview-mobile.png             # 手机版预览图
+│   └── preview-mobile.png             # 手机版预览图（v2.1）
 ├── release-notes/
 │   ├── v1.0-desktop.md                # 电脑版 v1 发布说明
-│   └── v2.0-mobile.md                 # 手机版 v2 发布说明
+│   ├── v2.0-mobile.md                 # 手机版 v2.0 发布说明（第二版初版）
+│   └── v2.1-mobile.md                 # 手机版 v2.1 发布说明（UX 优化）
 └── .nojekyll                          # GitHub Pages 静态资源声明
 ```
 
 ## 基本操作
 
-| 操作 | 电脑版 v1 | 手机版 v2 |
+| 操作 | 电脑版 v1 | 手机版 v2.1 |
 | --- | --- | --- |
 | 点「队长」 | 播放一次队长主线一级动画 | 轻触队长 |
 | 点磨盘内圈步骤图标 | A 态翻牌为 B 态详情 | 轻触 |
 | 再点 B 图标 / 长按 B 节点 | 连线外围主线 / 右键翻回 A | 轻触连线 / 长按 520ms 翻回 A |
-| 切换工序 | 点竹签、按住滑动琴键、键盘方向键 | 点按或按住滑动琴键 |
+| 切换工序 | 点竹签、按住滑动琴键、键盘方向键 | 点按或按住滑动琴键（键帽 30px，可左右滑动，选中自动居中） |
 | 平移 / 缩放画布 | 鼠标拖拽 / 滚轮（＋－ 按钮） | 单指拖动 / 双指捏合（＋－ 按钮） |
 | 关闭弹窗 / 面板 | 各浮层右上角 ×；Esc 逐层退出 | 各浮层右上角大号 × |
-| 验收标准 / 工具卡包 / 导图 / PDCA | 顶部或 HUD 按钮 | HUD / 工具条 / 底部弹层 / 全屏页 |
+| 验收标准 / 工具卡包 / 导图 / PDCA | 顶部或 HUD 按钮 | 画布下方工具条 / 全屏页 / 底部弹层 |
 | 点画布空白 | 回到队长视角 | 轻触空白回到队长视角 |
 
 ## 说明
