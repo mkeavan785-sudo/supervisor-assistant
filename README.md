@@ -1,17 +1,17 @@
-# 一线主管辅助系统 · 双版本（电脑版 v1 / 手机版 v2.2）
+# 一线主管辅助系统 · 双版本（电脑版 v1 / 手机版 v2.4）
 
 > 把一线主管的「目标 → 计划 → 早会宣导 → 现场检查 → 复检统计 → 复盘改善」日循环，压缩进一张**磨盘图谱**和一条**竹签琴键时间轴**。
 
 | 版本（命名备注） | 在线体验 | 仓库入口 | Release / Tag | 适用场景 |
 | --- | --- | --- | --- | --- |
 | 🖥 **电脑版 v1（Desktop）** | <https://mkeavan785-sudo.github.io/supervisor-assistant/> | [`index.html`](index.html) | [`v1.0-desktop`](https://github.com/mkeavan785-sudo/supervisor-assistant/releases/tag/v1.0-desktop) · 附件 `supervisor-assistant-desktop-v1.0.html` | 桌面 Chrome / Edge（1440×900 及以上）；保留窄屏响应式 |
-| 📱 **手机版 v2.2（Mobile · 第二版）** | <https://mkeavan785-sudo.github.io/supervisor-assistant/mobile/> | [`mobile/index.html`](mobile/index.html) | [`v2.2-mobile`](https://github.com/mkeavan785-sudo/supervisor-assistant/releases/tag/v2.2-mobile) · 附件 `supervisor-assistant-mobile-v2.2.html`（历史：[`v2.1-mobile`](https://github.com/mkeavan785-sudo/supervisor-assistant/releases/tag/v2.1-mobile) / [`v2.0-mobile`](https://github.com/mkeavan785-sudo/supervisor-assistant/releases/tag/v2.0-mobile)） | 手机竖屏（360–430px 为主）；上下框轴分配空间 + 图谱保护区 + 触摸手势 |
+| 📱 **手机版 v2.4（Mobile · 第二版）** | <https://mkeavan785-sudo.github.io/supervisor-assistant/mobile/> | [`mobile/index.html`](mobile/index.html) | [`v2.4-mobile`](https://github.com/mkeavan785-sudo/supervisor-assistant/releases/tag/v2.4-mobile) · 附件 `supervisor-assistant-mobile-v2.4.html`（历史：[`v2.2-mobile`](https://github.com/mkeavan785-sudo/supervisor-assistant/releases/tag/v2.2-mobile) / [`v2.1-mobile`](https://github.com/mkeavan785-sudo/supervisor-assistant/releases/tag/v2.1-mobile) / [`v2.0-mobile`](https://github.com/mkeavan785-sudo/supervisor-assistant/releases/tag/v2.0-mobile)） | 手机竖屏（360–430px 为主）；上下框轴分配空间 + 图谱保护区 + 触摸手势 |
 
 **两版均为单文件 HTML（自包含、零外部请求、内嵌全部图片），可按需选择对应版本打开或发送给同事。** 同源部署时共享浏览器 `localStorage` 进度。
 
 ## 预览
 
-| 🖥 电脑版 v1 | 📱 手机版 v2.2（第二版 · 框轴 + 图谱保护区） |
+| 🖥 电脑版 v1 | 📱 手机版 v2.4（第二版 · 横屏双栏 + 锚点可叉） |
 | --- | --- |
 | ![电脑版预览](assets/preview.png) | ![手机版预览](assets/preview-mobile.png) |
 
@@ -26,7 +26,16 @@
 - **明日工序判断**：基于完成状态、未闭环异常、养护期、物料到位情况、班组连续性给出明日预测与置信度，支持人工覆盖与备料核对。
 - **纯前端单文件**：无框架依赖与外部请求，图片/工具卡全部内嵌，离线双击即用。
 
-## 手机版 v2.2 专属（Mobile · 第二版）
+## 手机版 v2.4 专属（Mobile · 第二版）
+
+### v2.4 / v2.3 新增：横屏双栏 + 气泡化收束 + 锚点可叉
+- **横屏可用**：`orientation: landscape` 且屏高 ≤500px 的触屏设备自动切为**左右双栏**（图谱在左、面板在右，面板主操作吸顶），画布恢复到 490×199。
+- **其他模块气泡化让位**：操作反馈改为画布底部两行 clamp 气泡（2s 自隐），不再隐藏工具条按钮；工具条为半透明胶囊；B 详情卡与面板页签对齐。
+- **今日 / 明日锚点可叉**：「① 今日 / ⑧ 明日」气泡各带 18px 叉号（热区 40px），点任一叉号整组隐藏并持久化（`yxzg_v2_mob_anchors_off`），工具条「①②」一键恢复。
+- **触控与可读性**：触控热区 ≥44px、最小字号 ≥10px；拖动琴键松手后才居中，不再漂移。
+- 竖屏默认比例偏图谱（0.63），矮屏自动偏图谱。详见 [`release-notes/v2.4-mobile.md`](release-notes/v2.4-mobile.md)。
+
+### 继承自 v2.2
 
 ### 默认双区同时存在 + 上下框轴（28px）
 - 默认布局：**工序条 → 队长图谱画布（含底部工具条条带）→ 上下框轴手柄 → 辅助面板（操控/决策）→ 底部竹签琴键时间轴**；图谱与辅助面板始终同时展示。
@@ -53,7 +62,7 @@
 
 ## 快速开始
 
-1. 在线打开：[电脑版 v1](https://mkeavan785-sudo.github.io/supervisor-assistant/) ｜ [手机版 v2.2](https://mkeavan785-sudo.github.io/supervisor-assistant/mobile/)；
+1. 在线打开：[电脑版 v1](https://mkeavan785-sudo.github.io/supervisor-assistant/) ｜ [手机版 v2.4](https://mkeavan785-sudo.github.io/supervisor-assistant/mobile/)；
 2. 或从对应 Release 下载附件，或使用仓库中对应入口文件直接用浏览器打开（离线可用）。
 
 ## 目录结构
@@ -62,21 +71,22 @@
 .
 ├── index.html                         # 🖥 电脑版 v1（Desktop，自包含单文件）
 ├── mobile/
-│   └── index.html                     # 📱 手机版 v2.2（Mobile · 第二版，自包含单文件）
+│   └── index.html                     # 📱 手机版 v2.4（Mobile · 第二版，自包含单文件）
 ├── assets/
 │   ├── preview.png                    # 电脑版预览图
-│   └── preview-mobile.png             # 手机版预览图（v2.2）
+│   └── preview-mobile.png             # 手机版预览图（v2.4）
 ├── release-notes/
 │   ├── v1.0-desktop.md                # 电脑版 v1 发布说明
 │   ├── v2.0-mobile.md                 # 手机版 v2.0（第二版初版）
 │   ├── v2.1-mobile.md                 # 手机版 v2.1（UX 优化）
-│   └── v2.2-mobile.md                 # 手机版 v2.2（上下框轴 + 图谱保护区去遮挡）
+│   ├── v2.2-mobile.md                 # 手机版 v2.2（上下框轴 + 图谱保护区去遮挡）
+│   └── v2.4-mobile.md                 # 手机版 v2.4（横屏双栏 + 气泡化收束 + 锚点可叉）
 └── .nojekyll                          # GitHub Pages 静态资源声明
 ```
 
 ## 基本操作
 
-| 操作 | 电脑版 v1 | 手机版 v2.2 |
+| 操作 | 电脑版 v1 | 手机版 v2.4 |
 | --- | --- | --- |
 | 调整图谱 / 面板空间 | 拖右栏左边界 | **上下拖框轴手柄**（或点 `▴ 图谱` / `面板 ▾`；轻点手柄回默认；压缩侧按钮高亮为「展开…」） |
 | 点「队长」 | 播放一次队长主线一级动画 | 轻触队长 |
